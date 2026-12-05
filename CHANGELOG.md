@@ -20,6 +20,11 @@ Seções usadas em cada versão: **Adicionado**, **Alterado**, **Removido**, **C
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-05
+
+Beta pública: o Garimpo sai da fase de testes internos e fica aberto para qualquer pessoa baixar, usar e mandar
+erros e sugestões pelas issues do GitHub. O app é o mesmo da 0.1.1.
+
 ## [0.1.1] - 2026-12-05
 
 ### Adicionado
@@ -61,6 +66,7 @@ Primeira versão.
 - **Links abrem no navegador** do computador, e não mais numa janela do próprio app.
 - **O app abre sem as ferramentas de desenvolvedor** numa janela à parte.
 
-[Não lançado]: https://github.com/smile-dev-br/projeto-garimpo-github/compare/v0.1.1...develop
+[Não lançado]: https://github.com/smile-dev-br/projeto-garimpo-github/compare/v1.0.0...develop
+[1.0.0]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v1.0.0
 [0.1.1]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v0.1.1
 [0.1.0]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v0.1.0
