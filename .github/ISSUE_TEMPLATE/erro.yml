@@ -1,0 +1,58 @@
+name: 🐞 Erro
+description: Algo no app não funciona como deveria.
+labels: [erro]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Antes, confira se o problema já está em **Problemas comuns**, no README.
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você fez e o que o app fez de errado.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir o erro
+      placeholder: |
+        1. Abra os detalhes de um projeto
+        2. Toque em Resumir com IA
+        3. ...
+  - type: dropdown
+    id: plataforma
+    attributes:
+      label: Onde
+      options:
+        - Android
+        - Linux (AppImage)
+        - Linux (.deb)
+        - Windows
+        - Navegador (desenvolvimento)
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Garimpo
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e sistema
+      placeholder: celular com Android 13, 6 GB de RAM / Ubuntu 24.04
+  - type: textarea
+    id: extras
+    attributes:
+      label: Prints ou mensagens de erro
+      description: Arraste imagens para cá ou cole o texto do erro.

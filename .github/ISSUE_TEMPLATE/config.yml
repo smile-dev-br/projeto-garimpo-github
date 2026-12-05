@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📥 Baixar o Garimpo
+    url: https://github.com/smile-dev-br/projeto-garimpo-github/releases/latest
+    about: Instaladores para Linux, Windows e Android.
+  - name: 📖 Ler o README
+    url: https://github.com/smile-dev-br/projeto-garimpo-github#readme
+    about: Como instalar, usar e resolver os problemas mais comuns.

@@ -1,0 +1,22 @@
+name: 💡 Sugestão
+description: Uma ideia para o Garimpo ficar melhor.
+labels: [sugestão]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+      description: O que hoje é difícil, demorado ou impossível no app.
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia
+      description: Como você imagina que funcione.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Outras formas que você pensou
