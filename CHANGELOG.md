@@ -40,6 +40,7 @@ Primeira versão neste formato: `0.1.0`.
 - **O que a IA gerou fica guardado** para os projetos da coleção: abrir de novo não roda o modelo outra vez.
 - **Modelos de IA baixados na primeira vez** que são usados, com o progresso na tela. Uma queda de conexão continua
   de onde parou, e o arquivo é conferido antes de ser usado.
+- **APK de release assinado** com a chave do projeto: uma versão nova instala por cima da anterior.
 - **Instaladores**: Linux (AppImage e .deb), Windows (instalador .exe) e Android (APK, 7.0 ou mais novo, 64 bits).
 
 ### Corrigido

@@ -295,6 +295,7 @@ Android Studio ou pela variável `ANDROID_HOME`. A primeira compilação demora 
 onde ficou o APK e como instalá-lo pelo USB.
 
 - Esse APK é de teste, assinado com a chave de debug do computador.
+- `npm run build:android -- release` gera o APK que vai para download (`Garimpo-<versão>-android.apk`), assinado com a chave do projeto. Sem as variáveis da chave, o comando para e diz qual falta.
 - O APK é só arm64-v8a e roda do Android 7.0 em diante.
 - A versão do APK e dos instaladores é a do projeto, no formato X.Y.Z (veja o [CONTRIBUTING.md](CONTRIBUTING.md)).
 

@@ -1,4 +1,6 @@
-// Android APK: `npm run build:android`. Checks the Android tools first and explains
+// Android APK: `npm run build:android` makes a test APK, signed with this computer's debug
+// key; `npm run build:android -- release` makes the APK people download, signed with the
+// project's key (the GARIMPO_* variables). Checks the Android tools first and explains
 // what is missing in plain words, then installs dependencies and builds. The APK does not carry
 // the AI models: the app downloads them on first use (ModelAssetPlugin.java).
 import { spawnSync } from 'node:child_process'
@@ -20,7 +22,16 @@ import {
 // Versions required by the llama.cpp plugin (llama-cpp-capacitor/android/build.gradle).
 const NDK = '29.0.13113456'
 const CMAKE = '3.22.1'
-const APK = 'build/capacitor/android/apk/debug/app-debug.apk'
+const release = process.argv[2] === 'release'
+const APK = release
+  ? 'build/capacitor/android/apk/release/app-release.apk'
+  : 'build/capacitor/android/apk/debug/app-debug.apk'
+const SIGNING = [
+  'GARIMPO_KEYSTORE',
+  'GARIMPO_KEYSTORE_PASSWORD',
+  'GARIMPO_KEY_ALIAS',
+  'GARIMPO_KEY_PASSWORD',
+]
 
 function findSdk() {
   const candidates = [
@@ -78,18 +89,30 @@ writeFileSync(
   `sdk.dir=${sdk.replaceAll('\\', '\\\\')}\n`,
 )
 
+if (release) {
+  const unset = SIGNING.filter((name) => !process.env[name])
+  if (unset.length) {
+    fail(
+      `O APK de release é assinado com a chave do projeto, e faltam as variáveis:\n` +
+        unset.map((name) => `    - ${name}`).join('\n'),
+    )
+  }
+  if (!existsSync(process.env.GARIMPO_KEYSTORE)) {
+    fail(`A chave não foi encontrada em GARIMPO_KEYSTORE (${process.env.GARIMPO_KEYSTORE}).`)
+  }
+}
+
 installDependencies(PACKAGES[0])
 installDependencies(PACKAGES[2])
 
 step('Gerando o APK (a primeira vez demora: o llama.cpp é compilado do código-fonte)')
-run('npx', ['quasar', 'build', '-m', 'capacitor', '-T', 'android', '--debug'], {
+const buildArgs = ['quasar', 'build', '-m', 'capacitor', '-T', 'android']
+run('npx', release ? buildArgs : [...buildArgs, '--debug'], {
   env: { ...process.env, ANDROID_HOME: sdk, ANDROID_SDK_ROOT: sdk },
 })
 
-// A debug build, signed with this computer's debug key. A release APK is signed with the
-// project's key (see src-capacitor/android/app/build.gradle).
 const version = projectVersion(root)
-const name = `Garimpo-${version}-android-debug.apk`
+const name = `Garimpo-${version}-android${release ? '' : '-debug'}.apk`
 step('APK copiado para dist/')
 toRelease([{ from: join(root, APK), name }])
 
