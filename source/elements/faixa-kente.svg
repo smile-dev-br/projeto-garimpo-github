@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 4" preserveAspectRatio="none">
+  <!-- Faixa kente: blocos em ouro, terracota, petróleo e roxo. Um ciclo de 64 de largura;
+       repete na horizontal (background-repeat: repeat-x, tamanho 64px). -->
+  <rect x="0" width="16" height="4" fill="#E6A817" />
+  <rect x="16" width="16" height="4" fill="#C1440E" />
+  <rect x="32" width="16" height="4" fill="#014D4E" />
+  <rect x="48" width="16" height="4" fill="#6A0DAD" />
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ícone do app: a marca sobre o céu obsidiana, com brilho roxo e a faixa kente na base.
+       Vira ícone do desktop, favicon e ícone do Android (npm run elements). -->
+  <defs>
+    <radialGradient id="brilho" cx="50%" cy="44%" r="58%">
+      <stop offset="0" stop-color="#6A0DAD" stop-opacity=".6" />
+      <stop offset=".6" stop-color="#6A0DAD" stop-opacity=".12" />
+      <stop offset="1" stop-color="#6A0DAD" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD978" />
+      <stop offset=".5" stop-color="#E6A817" />
+      <stop offset="1" stop-color="#9C6A0A" />
+    </linearGradient>
+    <clipPath id="cantos"><rect width="512" height="512" rx="112" /></clipPath>
+  </defs>
+  <g clip-path="url(#cantos)">
+    <rect width="512" height="512" fill="#0E0C0B" />
+    <rect width="512" height="512" fill="url(#brilho)" />
+    <circle cx="151.3" cy="413.1" r="1.0" fill="#C2B280" opacity="0.98" />
+    <circle cx="53.6" cy="114.2" r="1.0" fill="#C2B280" opacity="0.53" />
+    <circle cx="66.3" cy="181.6" r="2.5" fill="#A45EE5" opacity="0.61" />
+    <circle cx="142.9" cy="343.8" r="1.0" fill="#FFD978" opacity="0.93" />
+    <circle cx="137.7" cy="7.2" r="1.0" fill="#A45EE5" opacity="0.40" />
+    <circle cx="438.4" cy="28.6" r="3.5" fill="#FFBF00" opacity="0.64" /><path d="M438.4 14.6V42.6M424.4 28.6H452.4" stroke="#FFBF00" stroke-width="1.2" stroke-linecap="round" opacity="0.45" />
+    <circle cx="474.5" cy="115.2" r="1.0" fill="#FFBF00" opacity="0.69" />
+    <circle cx="122.1" cy="47.1" r="1.0" fill="#A45EE5" opacity="0.38" />
+    <circle cx="103.3" cy="134.2" r="1.5" fill="#C2B280" opacity="0.54" />
+    <circle cx="177.7" cy="7.8" r="1.5" fill="#FFBF00" opacity="0.36" />
+    <circle cx="97.0" cy="204.1" r="1.5" fill="#FFBF00" opacity="0.78" />
+    <circle cx="496.8" cy="132.3" r="1.0" fill="#C2B280" opacity="0.57" />
+    <circle cx="426.1" cy="303.9" r="2.5" fill="#C2B280" opacity="0.61" />
+    <circle cx="177.9" cy="23.4" r="1.0" fill="#FFBF00" opacity="0.40" />
+    <circle cx="379.3" cy="109.9" r="1.0" fill="#FFBF00" opacity="0.40" />
+    <circle cx="430.7" cy="374.3" r="2.5" fill="#A45EE5" opacity="0.74" />
+    <circle cx="354.7" cy="19.5" r="1.0" fill="#C2B280" opacity="0.52" />
+    <circle cx="1.9" cy="156.6" r="1.5" fill="#A45EE5" opacity="0.51" />
+    <circle cx="494.4" cy="133.1" r="1.5" fill="#C2B280" opacity="0.35" />
+    <circle cx="258.4" cy="2.1" r="1.5" fill="#FFBF00" opacity="0.44" />
+    <circle cx="43.3" cy="411.8" r="3.5" fill="#C2B280" opacity="0.78" /><path d="M43.3 397.8V425.8M29.3 411.8H57.3" stroke="#C2B280" stroke-width="1.2" stroke-linecap="round" opacity="0.54" />
+    <circle cx="366.6" cy="378.0" r="1.5" fill="#A45EE5" opacity="0.82" />
+    <circle cx="316.8" cy="62.2" r="3.5" fill="#FFD978" opacity="0.83" /><path d="M316.8 48.2V76.2M302.8 62.2H330.8" stroke="#FFD978" stroke-width="1.2" stroke-linecap="round" opacity="0.58" />
+    <circle cx="415.9" cy="59.9" r="2.0" fill="#FFBF00" opacity="0.89" />
+    <circle cx="299.0" cy="383.9" r="2.5" fill="#C2B280" opacity="0.41" />
+    <circle cx="21.4" cy="274.0" r="1.0" fill="#FFD978" opacity="0.89" />
+    <g>
+      <rect x="0" y="468" width="64" height="44" fill="#E6A817" />
+      <rect x="64" y="468" width="64" height="44" fill="#C1440E" />
+      <rect x="128" y="468" width="64" height="44" fill="#014D4E" />
+      <rect x="192" y="468" width="64" height="44" fill="#6A0DAD" />
+      <rect x="256" y="468" width="64" height="44" fill="#E6A817" />
+      <rect x="320" y="468" width="64" height="44" fill="#C1440E" />
+      <rect x="384" y="468" width="64" height="44" fill="#014D4E" />
+      <rect x="448" y="468" width="64" height="44" fill="#6A0DAD" />
+    </g>
+  </g>
+  <g transform="translate(256 236) scale(10) translate(-16 -16)">
+    <path d="M16 2 30 16 16 30 2 16Z" fill="#0E0C0B" fill-opacity=".55" stroke="url(#ouro)" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M16 9 23 16 16 23 9 16Z" fill="#6A0DAD" stroke="#A45EE5" stroke-width=".5" />
+    <circle cx="16" cy="16" r="2.2" fill="#FFBF00" />
+  </g>
+</svg>

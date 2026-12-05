@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Obsidiana do design.md: fundo do ícone adaptável (a frente vem de elements/icone-app-frente.svg) -->
+    <color name="ic_launcher_background">#0E0C0B</color>
+</resources>

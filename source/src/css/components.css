@@ -1,0 +1,249 @@
+/* Shared building blocks used by several components. */
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.primary-button {
+  border: 0;
+  background: var(--purple);
+  color: var(--amber);
+}
+
+.primary-button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: transparent;
+  border: 1.5px solid var(--line-strong);
+  color: var(--text);
+}
+
+.secondary-button:hover {
+  background: var(--surface2);
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(1px);
+}
+
+.icon-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1.5px solid var(--line-strong);
+  color: var(--text);
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.topic {
+  font-size: 13px;
+  color: var(--sand);
+  background: var(--surface2);
+  border: 1px solid var(--line-strong);
+  padding: 6px 10px 4px;
+  border-radius: 20px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 15px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface2);
+  color: var(--muted);
+  font: 500 15px/1 var(--font-body);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.chip small {
+  font: 500 11px var(--font-mono);
+  color: var(--muted);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--amber);
+}
+
+.chip[aria-pressed='true'] small {
+  color: #ffbf00b3;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface2);
+  border-radius: 8px;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--shimmer), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.sk-line {
+  height: 14px;
+}
+
+.sk-line.short {
+  width: 30%;
+}
+
+.sk-line.mid {
+  width: 55%;
+}
+
+.sk-line.title {
+  height: 30px;
+  width: 70%;
+  margin-bottom: 8px;
+}
+
+/* Sheets (details + filter) share header, body and footer. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.sheet-header {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px var(--gutter-r) 14px var(--gutter);
+  background:
+    var(--kente) top left / 64px 4px repeat-x,
+    var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px var(--gutter-r) 24px var(--gutter);
+}
+
+.sheet-actions {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px var(--gutter-r) calc(12px + env(safe-area-inset-bottom)) var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.sheet-actions button {
+  flex: 1;
+  padding: 14px 8px;
+}
+
+/* Quasar dialog chrome: our sheets bring their own background and radius. */
+.garimpo-dialog .q-dialog__backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(5px);
+}
+
+.garimpo-dialog .q-dialog__inner > div {
+  box-shadow: var(--shadow-sheet);
+}
+
+.garimpo-dialog .q-dialog__inner--minimized > div {
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+}
+
+.garimpo-dialog .q-dialog__inner--bottom > div {
+  border-radius: 20px 20px 0 0 !important;
+  border-bottom: 0;
+}
+
+/* Quasar Notify, restyled as our toast. */
+.garimpo-toast {
+  background: var(--surface2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--gold);
+  border-radius: 12px !important;
+  font-family: var(--font-body);
+  font-size: 14px;
+  box-shadow: var(--shadow-float);
+}
+
+@media (min-width: 768px) {
+  .icon-button:hover,
+  .chip:hover {
+    transform: scale(1.03);
+  }
+
+  .sheet-header,
+  .sheet-body,
+  .sheet-actions {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .sheet-actions {
+    justify-content: flex-end;
+    padding-bottom: 16px;
+  }
+
+  .sheet-actions button {
+    flex: 0 1 180px;
+  }
+}

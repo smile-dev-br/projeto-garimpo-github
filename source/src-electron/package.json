@@ -1,0 +1,17 @@
+{
+  "name": "quasar-electron-app",
+  "version": "1.0.0",
+  "description": "Quasar Electron Folder",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "electron": "^45.2.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "node-llama-cpp": "^3.22.2"
+  },
+  "allowScripts": {
+    "node-llama-cpp": false
+  }
+}

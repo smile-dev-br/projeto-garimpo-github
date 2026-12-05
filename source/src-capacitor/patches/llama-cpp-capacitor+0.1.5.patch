@@ -1,0 +1,181 @@
+diff --git a/node_modules/llama-cpp-capacitor/android/src/main/CMakeLists.txt b/node_modules/llama-cpp-capacitor/android/src/main/CMakeLists.txt
+index f849d84..56af9c0 100644
+--- a/node_modules/llama-cpp-capacitor/android/src/main/CMakeLists.txt
++++ b/node_modules/llama-cpp-capacitor/android/src/main/CMakeLists.txt
+@@ -22,6 +22,8 @@ set(
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/ggml-cpu.c
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/ggml-cpu.cpp
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/quants.c
++    ${LLAMACPP_LIB_DIR}/ggml-cpu/arch/arm/quants.c
++    ${LLAMACPP_LIB_DIR}/ggml-cpu/arch/arm/repack.cpp
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/traits.cpp
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/repack.cpp
+     ${LLAMACPP_LIB_DIR}/ggml-cpu/unary-ops.cpp
+@@ -97,12 +99,11 @@ function(build_library_arm64 target_name)
+ 
+     # ARM64 specific compile options for real devices
+     target_compile_options(${target_name} PRIVATE
+-        -march=armv8-a
++        -march=armv8.2-a+dotprod+fp16
+         -mtune=cortex-a76
+         -O3
+         -DNDEBUG
+         -DLM_GGML_USE_CPU
+-        -DLM_GGML_CPU_GENERIC
+         -fno-finite-math-only
+         -funroll-loops
+     )
+diff --git a/node_modules/llama-cpp-capacitor/android/src/main/jni.cpp b/node_modules/llama-cpp-capacitor/android/src/main/jni.cpp
+index 6377592..ebadb9b 100644
+--- a/node_modules/llama-cpp-capacitor/android/src/main/jni.cpp
++++ b/node_modules/llama-cpp-capacitor/android/src/main/jni.cpp
+@@ -594,59 +594,44 @@ Java_ai_annadata_plugin_capacitor_LlamaCpp_completionNative(
+             }
+         }
+         
+-        // Get prompt with safe method calls
+-        std::string prompt_str = "Once upon a time";
+-        jint n_predict = 50;
+-        jdouble temperature = 0.7;
+-        
+-        if (getStringMethod) {
+-            jstring promptKey = jni_utils::string_to_jstring(env, "prompt");
+-            jstring promptObj = (jstring)env->CallObjectMethod(params, getStringMethod, promptKey);
+-            if (promptObj && !env->ExceptionCheck()) {
+-                prompt_str = jni_utils::jstring_to_string(env, promptObj);
+-            } else if (env->ExceptionCheck()) {
+-                env->ExceptionClear();
++        // Garimpo patch: read every generation parameter the app sends, through the
++        // org.json opt* methods (always present on JSObject). The original read only
++        // prompt, n_predict and temperature, forced top_k/top_p/penalty_repeat and
++        // ignored the stop words.
++        jmethodID optString = env->GetMethodID(jsObjectClass, "optString", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
++        jmethodID optInt = env->GetMethodID(jsObjectClass, "optInt", "(Ljava/lang/String;I)I");
++        jmethodID optDouble = env->GetMethodID(jsObjectClass, "optDouble", "(Ljava/lang/String;D)D");
++        jmethodID optArray = env->GetMethodID(jsObjectClass, "optJSONArray", "(Ljava/lang/String;)Lorg/json/JSONArray;");
++        auto key = [&](const char* name) { return jni_utils::string_to_jstring(env, name); };
++
++        std::string prompt_str = jni_utils::jstring_to_string(env,
++            (jstring)env->CallObjectMethod(params, optString, key("prompt"), key("")));
++        jint n_predict = env->CallIntMethod(params, optInt, key("n_predict"), 128);
++        jdouble temperature = env->CallDoubleMethod(params, optDouble, key("temperature"), 0.8);
++        jdouble top_p = env->CallDoubleMethod(params, optDouble, key("top_p"), 0.95);
++        jint top_k = env->CallIntMethod(params, optInt, key("top_k"), 40);
++        jdouble penalty_repeat = env->CallDoubleMethod(params, optDouble, key("penalty_repeat"), 1.0);
++        std::vector<std::string> stop_words;
++        jobject stopArray = env->CallObjectMethod(params, optArray, key("stop"));
++        if (stopArray) {
++            jclass arrayClass = env->GetObjectClass(stopArray);
++            jmethodID length = env->GetMethodID(arrayClass, "length", "()I");
++            jmethodID optAt = env->GetMethodID(arrayClass, "optString", "(I)Ljava/lang/String;");
++            jint count = env->CallIntMethod(stopArray, length);
++            for (jint i = 0; i < count; i++) {
++                std::string word = jni_utils::jstring_to_string(env, (jstring)env->CallObjectMethod(stopArray, optAt, i));
++                if (!word.empty()) stop_words.push_back(word);
+             }
+         }
++        if (env->ExceptionCheck()) env->ExceptionClear();
+ 
+-        // Get n_predict with safe method calls
+-        if (getIntegerMethod) {
+-            jstring nPredictKey = jni_utils::string_to_jstring(env, "n_predict");
+-            jobject nPredictObj = env->CallObjectMethod(params, getIntegerMethod, nPredictKey);
+-            if (nPredictObj && !env->ExceptionCheck()) {
+-                n_predict = env->CallIntMethod(nPredictObj, env->GetMethodID(env->FindClass("java/lang/Integer"), "intValue", "()I"));
+-                if (env->ExceptionCheck()) {
+-                    env->ExceptionClear();
+-                    n_predict = 50; // fallback
+-                }
+-            } else if (env->ExceptionCheck()) {
+-                env->ExceptionClear();
+-            }
+-        }
++        LOGI("Completion params - n_predict: %d, temperature: %.2f, top_p: %.2f, top_k: %d, penalty_repeat: %.2f, stops: %zu",
++             n_predict, temperature, top_p, top_k, penalty_repeat, stop_words.size());
+ 
+-        // Get temperature with safe method calls
+-        if (getDoubleMethod) {
+-            jstring temperatureKey = jni_utils::string_to_jstring(env, "temperature");
+-            jobject tempObj = env->CallObjectMethod(params, getDoubleMethod, temperatureKey);
+-            if (tempObj && !env->ExceptionCheck()) {
+-                temperature = env->CallDoubleMethod(tempObj, env->GetMethodID(env->FindClass("java/lang/Double"), "doubleValue", "()D"));
+-                if (env->ExceptionCheck()) {
+-                    env->ExceptionClear();
+-                    temperature = 0.7; // fallback
+-                }
+-            } else if (env->ExceptionCheck()) {
+-                env->ExceptionClear();
+-            }
+-        }
+-        
+-        LOGI("Completion params - prompt: %s, n_predict: %d, temperature: %.2f", 
+-             prompt_str.c_str(), n_predict, temperature);
+-        
+-        // Set sampling parameters based on extracted values
+         ctx->params.sampling.temp = temperature;
+-        ctx->params.sampling.top_k = 40;  // Default value
+-        ctx->params.sampling.top_p = 0.95f; // Default value
+-        ctx->params.sampling.penalty_repeat = 1.1f; // Default value (correct field name)
++        ctx->params.sampling.top_k = top_k;
++        ctx->params.sampling.top_p = top_p;
++        ctx->params.sampling.penalty_repeat = penalty_repeat;
+         ctx->params.n_predict = n_predict;
+         ctx->params.prompt = prompt_str;
+         
+@@ -760,6 +745,10 @@ Java_ai_annadata_plugin_capacitor_LlamaCpp_completionNative(
+             LOGI("Rewinding completion context...");
+             try {
+                 ctx->completion->rewind();
++                // Garimpo patch: rewind() clears the stop words, and the sampler was only
++                // built on the first completion; both follow this request now.
++                ctx->params.antiprompt = stop_words;
++                ctx->completion->initSampling();
+                 LOGI("Rewind completed successfully");
+             } catch (const std::exception& e) {
+                 LOGE("Exception in rewind: %s", e.what());
+@@ -796,32 +785,22 @@ Java_ai_annadata_plugin_capacitor_LlamaCpp_completionNative(
+             
+             LOGI("Starting token generation loop (max tokens: %d)...", n_predict);
+             
+-            while (tokens_generated < n_predict && !ctx->completion->is_interrupted) {
+-                try {
+-                    LOGI("Generating token %d...", tokens_generated + 1);
+-                    auto token_output = ctx->completion->nextToken();
+-                    
+-                    // Check for end-of-sequence (simplified check)
+-                    if (token_output.tok == 2) { // Most models use 2 as EOS token
+-                        LOGI("Reached EOS token, stopping generation");
+-                        break;
+-                    }
+-                    
+-                    // Convert token to text
+-                    std::string token_text = capllama::tokens_to_output_formatted_string(ctx->ctx, token_output.tok);
+-                    generated_text += token_text;
+-                    tokens_generated++;
+-                    
+-                    LOGI("Generated token %d (ID: %d): %s", tokens_generated, token_output.tok, token_text.c_str());
+-                    
+-                } catch (const std::exception& e) {
+-                    LOGE("Exception during token generation %d: %s", tokens_generated + 1, e.what());
+-                    break;
+-                } catch (...) {
+-                    LOGE("Unknown exception during token generation %d", tokens_generated + 1);
++            // Garimpo patch: doCompletion() stops at the model's own end-of-generation
++            // token (the original checked for token id 2 and kept generating past it),
++            // at n_predict, and the text is cut at the first stop word.
++            while (ctx->completion->has_next_token && !ctx->completion->is_interrupted) {
++                auto token_output = ctx->completion->doCompletion();
++                if (token_output.tok == -1) break;
++                tokens_generated++;
++                const std::string piece = common_token_to_piece(ctx->ctx, token_output.tok);
++                const size_t stop_pos = ctx->completion->findStoppingStrings(
++                    ctx->completion->generated_text, piece.size(), capllama::STOP_FULL);
++                if (stop_pos != std::string::npos) {
++                    ctx->completion->generated_text.erase(stop_pos);
+                     break;
+                 }
+             }
++            generated_text = ctx->completion->generated_text;
+ 
+             LOGI("Token generation completed. Generated %d tokens.", tokens_generated);
+             
