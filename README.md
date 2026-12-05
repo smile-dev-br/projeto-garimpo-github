@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-0.1.0-E6A817?style=for-the-badge" alt="versão 0.1.0">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-0.1.1-E6A817?style=for-the-badge" alt="versão 0.1.0">
   <img src="https://img.shields.io/badge/Linux-testado-C1440E?style=for-the-badge&logo=linux&logoColor=white" alt="Linux">
-  <img src="https://img.shields.io/badge/Windows-configurado-014D4E?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/Windows-testado-014D4E?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/Android-7.0%2B-6A0DAD?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+">
 </p>
 <p align="center">
@@ -171,6 +171,8 @@ npm run version:set     # mostra ou troca a versão do projeto
 | `CHANGELOG.md`    | o que mudou em cada versão                                                                                                     |
 | `CONTRIBUTING.md` | como contribuir: branches, commits, versão e release                                                                           |
 | `LICENSE`         | a licença (MIT)                                                                                                                |
+| `SECURITY.md`     | como avisar de uma falha de segurança                                                                                          |
+| `.github/`        | modelos de issue e de pull request, o CI (lint e testes a cada push) e a release automática                                    |
 
 <img src="wiki/elementos/faixa-kente.svg" alt="" width="100%" height="6">
 
@@ -179,7 +181,7 @@ npm run version:set     # mostra ou troca a versão do projeto
 | Plataforma   | Sistema                                   | IA  | Situação                                               |
 | ------------ | ----------------------------------------- | --- | ------------------------------------------------------ |
 | 🐧 Desktop   | Linux, 64 bits (AppImage ou .deb)         | ✅  | testado                                                |
-| 🪟 Desktop   | Windows 10 ou mais novo, 64 bits          | ✅  | instalador configurado, ainda não testado              |
+| 🪟 Desktop   | Windows 10 ou mais novo, 64 bits          | ✅  | testado                                                |
 | 🍎 Desktop   | macOS                                     | —   | sem instalador                                         |
 | 🤖 Android   | Android 7.0 ou mais novo, 64 bits (arm64) | ✅  | testado                                                |
 | 🌐 Navegador | qualquer navegador atual (`npm run dev`)  | ❌  | só para desenvolvimento: o navegador não roda o modelo |

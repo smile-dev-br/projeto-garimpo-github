@@ -94,13 +94,19 @@ Na branch `release/0.1.1`:
 2. No `CHANGELOG.md`, **[Não lançado]** vira `## [0.1.1] - AAAA-MM-DD`, e uma **[Não lançado]** vazia volta em
    cima.
 3. Commit: `Lança a versão 0.1.1`.
+4. `git push origin release/0.1.1`: o workflow **Release** gera os quatro arquivos (Linux, Windows e Android, cada um
+   no seu sistema) sem publicar nada. Espere ele passar na aba **Actions**; os arquivos ficam nos artefatos da
+   execução, para testar antes de lançar.
 
 ```bash
 git flow release finish -m "Versão 0.1.1" 0.1.1
-git push origin main develop --tags
+git push origin main develop v0.1.1
 ```
 
-A primeira release é a `0.1.0`, que já é a versão do `package.json`: nela o passo 1 fica de fora.
+A tag `v0.1.1` dispara o workflow **Release** de novo: ele gera os arquivos, confere se a tag é a versão do
+`package.json`, confere a assinatura do APK e publica a release com os arquivos e o texto tirado do `CHANGELOG.md`
+(`node scripts/release-notes.js 0.1.1` mostra esse texto antes). O APK é assinado com a chave dos secrets do
+repositório (`GARIMPO_KEYSTORE_BASE64`, `GARIMPO_KEYSTORE_PASSWORD`, `GARIMPO_KEY_ALIAS` e `GARIMPO_KEY_PASSWORD`).
 
 ## Hotfix (erro numa versão lançada)
 
@@ -110,8 +116,9 @@ Para o que não pode esperar a próxima release. Sai de `main` e sobe o Z:
 git checkout main
 git flow hotfix start 0.1.2
 # conserta, troca a versão e o CHANGELOG como na release, commita
+git push origin hotfix/0.1.2                     # opcional: gera os arquivos para testar
 git flow hotfix finish -m "Versão 0.1.2" 0.1.2
-git push origin main develop --tags
+git push origin main develop v0.1.2              # publica a release
 ```
 
 Push, release e hotfix só acontecem quando o dono do projeto pede.

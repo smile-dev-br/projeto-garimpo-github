@@ -1,0 +1,39 @@
+name: Testes
+
+on:
+  push:
+    branches: [main, develop, 'feature/**', 'bugfix/**', 'release/**', 'hotfix/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Lint e testes
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            source/package-lock.json
+            source/src-electron/package-lock.json
+            source/src-capacitor/package-lock.json
+      - name: Instalar o app, o desktop e o Android
+        env:
+          # The tests do not open Electron: its ~100 MB binary is not needed.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+        run: |
+          npm ci
+          npm ci --prefix src-electron
+          npm ci --prefix src-capacitor
+      - name: Formatação e lint
+        run: npm run lint:check
+      - name: Testes
+        run: npm test

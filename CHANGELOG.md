@@ -20,6 +20,17 @@ Seções usadas em cada versão: **Adicionado**, **Alterado**, **Removido**, **C
 
 ## [Não lançado]
 
+## [0.1.1] - 2026-12-05
+
+### Adicionado
+
+- **Cada versão sai sozinha**: os instaladores de Linux, Windows e Android são gerados e publicados no GitHub a partir
+  da tag da versão, cada um no seu sistema.
+
+### Corrigido
+
+- **Linux**: a janela do app fica junto do ícone dele na barra de tarefas e no menu.
+
 ## [0.1.0] - 2026-12-05
 
 Primeira versão.
@@ -50,5 +61,6 @@ Primeira versão.
 - **Links abrem no navegador** do computador, e não mais numa janela do próprio app.
 - **O app abre sem as ferramentas de desenvolvedor** numa janela à parte.
 
-[Não lançado]: https://github.com/smile-dev-br/projeto-garimpo-github/compare/v0.1.0...develop
+[Não lançado]: https://github.com/smile-dev-br/projeto-garimpo-github/compare/v0.1.1...develop
+[0.1.1]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v0.1.1
 [0.1.0]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v0.1.0

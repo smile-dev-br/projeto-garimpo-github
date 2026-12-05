@@ -28,6 +28,9 @@ if (!['dev', 'build'].includes(mode)) {
 checkNode()
 installDependencies(PACKAGES[0])
 installDependencies(PACKAGES[1])
+// The app's code also holds the Android engine (loaded only on a phone), and the bundler
+// resolves its imports from src-capacitor: a fresh clone needs those packages too.
+installDependencies(PACKAGES[2])
 if (mode === 'dev') {
   // In development the app reads the models from models/; the packaged app downloads them.
   await ensureModel({ verify: false })
