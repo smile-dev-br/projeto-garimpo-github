@@ -14,8 +14,12 @@ import {
 } from './lib.js'
 import { ensureModel } from './download-model.js'
 
-// Anything after the mode goes to Electron, e.g. `npm run dev:desktop -- --remote-debugging-port=9333`.
+// dev: anything after the mode goes to Electron, e.g.
+//   npm run dev:desktop -- --remote-debugging-port=9333
+// build: makes the installers of this computer's system, or of Windows with `win`
+// (from Linux it needs Wine), e.g. npm run build:desktop -- win
 const [mode, ...electronArgs] = process.argv.slice(2)
+const target = mode === 'build' && electronArgs[0] === 'win' ? ['-T', 'win32'] : []
 if (!['dev', 'build'].includes(mode)) {
   console.error('Uso: node scripts/desktop.js dev|build')
   process.exit(1)
@@ -34,7 +38,7 @@ if (mode === 'dev') {
   // disk, so the staging happens inside build/ instead.
   const tmp = join(root, 'build', 'tmp')
   mkdirSync(tmp, { recursive: true })
-  run('npx', ['quasar', 'build', '-m', 'electron'], {
+  run('npx', ['quasar', 'build', '-m', 'electron', ...target], {
     env: electronEnv({ TMPDIR: tmp, TEMP: tmp, TMP: tmp }),
   })
   const packaged = join(root, 'build', 'electron', 'Packaged')

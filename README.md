@@ -310,7 +310,7 @@ onde ficou o APK e como instalá-lo pelo USB.
 npm run build:desktop
 ```
 
-Gera os instaladores do sistema em que roda, com o electron-builder:
+Gera os instaladores do sistema em que roda, com o electron-builder. No Linux, `npm run build:desktop -- win` gera também o do Windows (precisa do Wine):
 
 | Sistema    | Arquivo                                                                    |
 | ---------- | -------------------------------------------------------------------------- |
