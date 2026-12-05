@@ -20,6 +20,11 @@ Seções usadas em cada versão: **Adicionado**, **Alterado**, **Removido**, **C
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Cada versão sai sozinha**: os instaladores de Linux, Windows e Android são gerados e publicados no GitHub a partir
+  da tag da versão, cada um no seu sistema.
+
 ### Corrigido
 
 - **Linux**: a janela do app fica junto do ícone dele na barra de tarefas e no menu.

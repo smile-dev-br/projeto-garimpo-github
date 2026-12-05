@@ -172,7 +172,7 @@ npm run version:set     # mostra ou troca a versão do projeto
 | `CONTRIBUTING.md` | como contribuir: branches, commits, versão e release                                                                           |
 | `LICENSE`         | a licença (MIT)                                                                                                                |
 | `SECURITY.md`     | como avisar de uma falha de segurança                                                                                          |
-| `.github/`        | modelos de issue e de pull request e o CI (lint e testes a cada push)                                                          |
+| `.github/`        | modelos de issue e de pull request, o CI (lint e testes a cada push) e a release automática                                    |
 
 <img src="wiki/elementos/faixa-kente.svg" alt="" width="100%" height="6">
 
