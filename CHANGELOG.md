@@ -20,6 +20,10 @@ Seções usadas em cada versão: **Adicionado**, **Alterado**, **Removido**, **C
 
 ## [Não lançado]
 
+### Corrigido
+
+- **Linux**: a janela do app fica junto do ícone dele na barra de tarefas e no menu.
+
 ## [0.1.0] - 2026-12-05
 
 Primeira versão.

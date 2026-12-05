@@ -56,6 +56,9 @@ export default defineConfig((ctx) => ({
     // electron-builder makes the files people download (npm run build:desktop):
     // an installer for Windows, AppImage and .deb for Linux. The AI models are not inside:
     // the app downloads them the first time they are needed (src-electron/llm/model-files.js).
+    extendElectronPackageJson(pkg) {
+      pkg.desktopName = 'garimpo-open-source.desktop'
+    },
     bundler: 'builder',
     builder: {
       appId: 'com.garimpo.opensource',
@@ -74,8 +77,11 @@ export default defineConfig((ctx) => ({
         ],
         category: 'Development',
         maintainer: 'Garimpo Open Source',
-        // Matches the window to its menu entry (the .desktop file has this name).
+        // The window, its menu entry and the taskbar icon share one name: Electron takes the
+        // window's app_id from desktopName (extendElectronPackageJson), and syncDesktopName gives the
+        // installed .desktop file that same name.
         desktop: { entry: { StartupWMClass: 'garimpo-open-source' } },
+        syncDesktopName: true,
       },
       appImage: { artifactName: 'Garimpo-${version}-linux-x64.${ext}' },
       deb: { artifactName: 'Garimpo-${version}-linux-amd64.${ext}' },
