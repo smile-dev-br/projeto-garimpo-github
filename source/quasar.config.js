@@ -103,6 +103,9 @@ export default defineConfig((ctx) => ({
           'install',
           '--no-save',
           '--ignore-scripts',
+          // --os/--cpu only pick optional dependencies: a package named here is still
+          // checked against this computer, and --force lets it through.
+          '--force',
           `--os=${platform}`,
           `--cpu=${process.arch}`,
         ]
