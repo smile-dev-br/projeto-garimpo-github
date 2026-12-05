@@ -20,7 +20,9 @@ Seções usadas em cada versão: **Adicionado**, **Alterado**, **Removido**, **C
 
 ## [Não lançado]
 
-Primeira versão neste formato: `0.1.0`.
+## [0.1.0] - 2026-12-05
+
+Primeira versão.
 
 ### Adicionado
 
@@ -47,3 +49,6 @@ Primeira versão neste formato: `0.1.0`.
 
 - **Links abrem no navegador** do computador, e não mais numa janela do próprio app.
 - **O app abre sem as ferramentas de desenvolvedor** numa janela à parte.
+
+[Não lançado]: https://github.com/smile-dev-br/projeto-garimpo-github/compare/v0.1.0...develop
+[0.1.0]: https://github.com/smile-dev-br/projeto-garimpo-github/releases/tag/v0.1.0
