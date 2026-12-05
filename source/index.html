@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title><%= productName %></title>
+
+    <meta charset="utf-8" />
+    <meta name="description" content="<%= productDescription %>" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#0e0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5ede0" media="(prefers-color-scheme: light)" />
+    <!-- App background before the CSS loads, so opening never flashes white -->
+    <style>
+      html {
+        background: #0e0c0b;
+      }
+      @media (prefers-color-scheme: light) {
+        html {
+          background: #f5ede0;
+        }
+      }
+      /* Opening screen (elements/abertura.svg), on top until the app is ready (App.vue). */
+      #abertura {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0e0c0b url(abertura.svg) center / cover no-repeat;
+        transition: opacity 0.45s ease;
+      }
+      #abertura.saindo {
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #abertura {
+          transition: none;
+        }
+      }
+    </style>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover<% } %>"
+    />
+
+    <link rel="icon" type="image/png" sizes="128x128" href="icons/favicon-128x128.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+    <link rel="icon" type="image/ico" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-icon-180x180.png" />
+  </head>
+  <body>
+    <div id="abertura" role="img" aria-label="Garimpo Open Source"></div>
+    <!-- quasar:entry-point -->
+  </body>
+</html>

@@ -1,0 +1,96 @@
+/* Afrofuturismo Digital: dark is the reference theme, light ("Areia") follows the system. */
+:root {
+  color-scheme: dark;
+  --obsidian: #0e0c0b;
+  --surface: #171310;
+  --surface2: #211b16;
+  --line: #352b22;
+  --line-strong: #4a3d30;
+  --text: #f4eadb;
+  --muted: #a89f8e;
+  --sand: #c2b280;
+  --purple: #6a0dad;
+  --violet: #a45ee5;
+  --gold: #e6a817;
+  --amber: #ffbf00;
+  --terracotta: #c1440e;
+  --terra-light: #e2672e;
+  --teal: #014d4e;
+  --teal-light: #2fb5a5;
+
+  --bg: var(--obsidian);
+  --bg-glow-1: #6a0dad40;
+  --bg-glow-2: #014d4e66;
+  --body-text: #d9cfbf;
+  --accent-text: var(--amber);
+  --gold-ink: var(--gold);
+  --gold-text: linear-gradient(90deg, #ffd978, #e6a817 60%, #b07d12);
+  --like: var(--teal-light);
+  --pass: var(--terra-light);
+  --super: var(--amber);
+  --explore: var(--violet);
+  --fire: var(--amber);
+  --fire-fill: #c1440e66;
+  --topbar-bg: #0e0c0bd9;
+  --backdrop: #0e0c0bd0;
+  --panel-dim: #171310b3;
+  --stamp-bg: #0e0c0bcc;
+  --code-bg: var(--obsidian);
+  --shimmer: #e6a8171a;
+  --shadow-card: 0 24px 70px #000a;
+  --shadow-btn: 0 8px 20px #0008;
+  --shadow-float: 0 12px 30px #0008;
+  --shadow-sheet: 0 -20px 80px #000b;
+  --syn-keyword: #c08bf5;
+  --syn-string: var(--teal-light);
+  --syn-entity: #ffd978;
+  --syn-constant: var(--amber);
+
+  /* Kente stripes from elements/ (one 64px cycle of gold, terracotta, teal and purple) */
+  --kente: url('../../elements/faixa-kente.svg');
+  --kente-vertical: url('../../elements/faixa-kente-vertical.svg');
+  --gutter: max(12px, env(safe-area-inset-left));
+  --gutter-r: max(12px, env(safe-area-inset-right));
+  --font-body: 'Josefin Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f5ede0;
+    --surface: #fffaf2;
+    --surface2: #efe4d3;
+    --line: #e2d3bc;
+    --line-strong: #cdb89a;
+    --text: #1e1712;
+    --muted: #6e6253;
+    --sand: #6a5b41;
+    --body-text: #3b3027;
+    --accent-text: var(--purple);
+    --gold-ink: #8a5a00;
+    --gold-text: linear-gradient(90deg, #9c6a0a, #7a4e00);
+    --like: #01696a;
+    --pass: var(--terracotta);
+    --super: #8f6500;
+    --explore: var(--purple);
+    --fire: var(--terracotta);
+    --fire-fill: #ffbf0080;
+    --bg-glow-1: #e6a81733;
+    --bg-glow-2: #c1440e1a;
+    --topbar-bg: #f5ede0e0;
+    --backdrop: #2a1f1680;
+    --panel-dim: #fffaf2b3;
+    --stamp-bg: #fffaf2e6;
+    --code-bg: var(--surface2);
+    --shimmer: #ffffffb3;
+    --shadow-card: 0 18px 50px #4a341e26;
+    --shadow-btn: 0 6px 16px #4a341e1f;
+    --shadow-float: 0 10px 26px #4a341e24;
+    --shadow-sheet: 0 -16px 60px #4a341e33;
+    --syn-keyword: var(--purple);
+    --syn-string: #01696a;
+    --syn-entity: #8a5a00;
+    --syn-constant: var(--terracotta);
+  }
+}

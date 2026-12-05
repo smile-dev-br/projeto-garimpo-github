@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 64" preserveAspectRatio="none">
+  <!-- Faixa kente em pé: a mesma sequência de cores, de cima para baixo. Um ciclo de 64 de
+       altura; repete na vertical (background-repeat: repeat-y, tamanho 64px). -->
+  <rect y="0" width="4" height="16" fill="#E6A817" />
+  <rect y="16" width="4" height="16" fill="#C1440E" />
+  <rect y="32" width="4" height="16" fill="#014D4E" />
+  <rect y="48" width="4" height="16" fill="#6A0DAD" />
+</svg>

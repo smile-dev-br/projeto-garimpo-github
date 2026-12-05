@@ -1,0 +1,336 @@
+/* GitHub-rendered README, restyled with our tokens (works in both themes). */
+.markdown {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--body-text);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.6em 0 0.6em;
+}
+
+.markdown h1 {
+  font-size: 26px;
+}
+
+.markdown h2 {
+  font-size: 22px;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--line);
+}
+
+.markdown h3 {
+  font-size: 19px;
+}
+
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-size: 16px;
+}
+
+.markdown .markdown-heading {
+  margin: 1.6em 0 0.6em;
+  scroll-margin-top: 12px;
+}
+
+.markdown .markdown-heading > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown blockquote,
+.markdown pre,
+.markdown .table-wrap,
+.markdown details {
+  margin: 0 0 1em;
+}
+
+.markdown a {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+
+.markdown [align='center'] {
+  text-align: center;
+}
+
+.markdown [align='right'] {
+  text-align: right;
+}
+
+.markdown img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+/* GitHub limits videos with an inline style, which the sanitizer drops: without this,
+   a README video shows at its native size (1920×1080) and takes over the panel. */
+.markdown video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 60vh;
+  aspect-ratio: auto 16 / 9;
+  background: #000;
+  border-radius: 4px;
+}
+
+.markdown p > a > img,
+.markdown p > img {
+  margin: 2px 1px;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.4em;
+}
+
+.markdown li {
+  margin: 0.3em 0;
+}
+
+.markdown li > p {
+  margin: 0.3em 0;
+}
+
+.markdown li::marker {
+  color: var(--gold-ink);
+}
+
+.markdown ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.4em;
+}
+
+.markdown blockquote {
+  margin-left: 0;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--gold);
+  color: var(--muted);
+}
+
+.markdown hr {
+  border: 0;
+  height: 2px;
+  background: var(--line);
+  margin: 1.8em 0;
+}
+
+.markdown code,
+.markdown kbd {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.markdown pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 13.5px/1.6 var(--font-mono);
+  color: var(--text);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.markdown pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+}
+
+.markdown .pl-c {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.markdown .pl-k,
+.markdown .pl-smi {
+  color: var(--syn-keyword);
+}
+
+.markdown .pl-s,
+.markdown .pl-pds,
+.markdown .pl-sr {
+  color: var(--syn-string);
+}
+
+.markdown .pl-en,
+.markdown .pl-e,
+.markdown .pl-ent {
+  color: var(--syn-entity);
+}
+
+.markdown .pl-c1,
+.markdown .pl-v,
+.markdown .pl-mi1 {
+  color: var(--syn-constant);
+}
+
+.markdown .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.markdown th,
+.markdown td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  min-width: 110px;
+  overflow-wrap: normal;
+}
+
+.markdown th {
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.markdown tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown td + td,
+.markdown th + th {
+  border-left: 1px solid var(--line);
+}
+
+.markdown td img {
+  max-width: 260px;
+}
+
+.markdown details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.markdown summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.markdown .markdown-alert {
+  border-left: 4px solid var(--alert, var(--gold));
+  background: var(--surface2);
+  border-radius: 0 12px 12px 0;
+  padding: 10px 14px;
+  margin: 0 0 1em;
+}
+
+.markdown .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown .markdown-alert-title {
+  font-weight: 700;
+  color: var(--alert, var(--gold));
+  margin-bottom: 4px;
+}
+
+.markdown .markdown-alert-note,
+.markdown .markdown-alert-tip {
+  --alert: var(--like);
+}
+
+.markdown .markdown-alert-important {
+  --alert: var(--explore);
+}
+
+.markdown .markdown-alert-warning {
+  --alert: var(--super);
+}
+
+.markdown .markdown-alert-caution {
+  --alert: var(--pass);
+}
+
+.markdown sup,
+.markdown sub {
+  line-height: 0;
+}
+
+/* The translation, shown like a diff (translation.js): translated passages (green, like
+   an added line), the block the model is working on (pulsing violet) and passages that
+   stayed in the original (amber). "Ver original" takes the marks away. */
+.markdown .tr-done,
+.markdown .tr-working,
+.markdown .tr-failed {
+  border-radius: 4px;
+  box-shadow: -8px 0 0 -5px var(--tr-mark);
+  background: color-mix(in srgb, var(--tr-mark) 10%, transparent);
+  transition: background 0.4s ease;
+}
+
+.markdown .tr-done {
+  --tr-mark: var(--like);
+}
+
+.markdown .tr-working {
+  --tr-mark: var(--explore);
+  animation: tr-working 1.4s ease-in-out infinite;
+}
+
+.markdown .tr-failed {
+  --tr-mark: var(--gold);
+}
+
+@keyframes tr-working {
+  50% {
+    background: color-mix(in srgb, var(--tr-mark) 22%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown .tr-working {
+    animation: none;
+  }
+}
+
+/* Opens full screen on tap (ImageViewer), unless it links somewhere else. */
+.markdown img {
+  cursor: zoom-in;
+}
+
+.markdown a img {
+  cursor: pointer;
+}

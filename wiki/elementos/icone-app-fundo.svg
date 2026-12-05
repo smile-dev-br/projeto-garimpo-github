@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Fundo do ícone adaptável do Android: o céu do icone-app.svg (obsidiana, brilho roxo,
+       estrelas e a faixa kente), sem cantos, porque cada celular recorta no seu formato.
+       Só o centro (72 de 108) aparece; a faixa fica dentro dele. A marca vem na frente
+       (icone-app-frente.svg). -->
+  <defs>
+    <radialGradient id="brilho" cx="50%" cy="48%" r="45%">
+      <stop offset="0" stop-color="#6A0DAD" stop-opacity=".6" />
+      <stop offset=".6" stop-color="#6A0DAD" stop-opacity=".12" />
+      <stop offset="1" stop-color="#6A0DAD" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="#0E0C0B" />
+  <rect width="108" height="108" fill="url(#brilho)" />
+  <circle cx="93.0" cy="38.7" r="1.10" fill="#C2B280" opacity="0.51" /><path d="M93.0 34.9V42.6M89.2 38.7H96.9" stroke="#C2B280" stroke-width="0.37" stroke-linecap="round" opacity="0.36" />
+  <circle cx="81.0" cy="14.2" r="0.70" fill="#C2B280" opacity="0.45" />
+  <circle cx="11.9" cy="72.8" r="0.90" fill="#C2B280" opacity="0.77" />
+  <circle cx="84.5" cy="12.2" r="0.50" fill="#C2B280" opacity="0.93" />
+  <circle cx="26.0" cy="23.4" r="0.70" fill="#FFD978" opacity="0.40" />
+  <circle cx="15.8" cy="51.2" r="0.90" fill="#FFBF00" opacity="0.82" />
+  <circle cx="37.0" cy="23.2" r="0.70" fill="#FFBF00" opacity="0.44" />
+  <circle cx="78.5" cy="34.4" r="0.70" fill="#FFD978" opacity="0.44" />
+  <circle cx="9.6" cy="53.2" r="0.60" fill="#C2B280" opacity="0.96" />
+  <circle cx="12.8" cy="32.8" r="0.90" fill="#FFD978" opacity="0.44" />
+  <circle cx="32.8" cy="13.8" r="0.70" fill="#FFBF00" opacity="0.98" />
+  <circle cx="77.7" cy="15.8" r="0.60" fill="#FFBF00" opacity="0.41" />
+  <circle cx="70.8" cy="20.4" r="1.10" fill="#C2B280" opacity="0.99" /><path d="M70.8 16.6V24.3M66.9 20.4H74.6" stroke="#C2B280" stroke-width="0.37" stroke-linecap="round" opacity="0.69" />
+  <circle cx="78.8" cy="35.7" r="0.90" fill="#FFBF00" opacity="0.64" />
+  <circle cx="99.1" cy="8.0" r="1.10" fill="#A45EE5" opacity="1.00" /><path d="M99.1 4.2V11.9M95.2 8.0H102.9" stroke="#A45EE5" stroke-width="0.37" stroke-linecap="round" opacity="0.70" />
+  <circle cx="9.8" cy="20.4" r="1.10" fill="#FFBF00" opacity="0.43" /><path d="M9.8 16.5V24.2M6.0 20.4H13.7" stroke="#FFBF00" stroke-width="0.37" stroke-linecap="round" opacity="0.30" />
+  <g>
+    <rect x="0" y="80" width="9" height="28" fill="#014D4E" />
+    <rect x="9" y="80" width="9" height="28" fill="#6A0DAD" />
+    <rect x="18" y="80" width="9" height="28" fill="#E6A817" />
+    <rect x="27" y="80" width="9" height="28" fill="#C1440E" />
+    <rect x="36" y="80" width="9" height="28" fill="#014D4E" />
+    <rect x="45" y="80" width="9" height="28" fill="#6A0DAD" />
+    <rect x="54" y="80" width="9" height="28" fill="#E6A817" />
+    <rect x="63" y="80" width="9" height="28" fill="#C1440E" />
+    <rect x="72" y="80" width="9" height="28" fill="#014D4E" />
+    <rect x="81" y="80" width="9" height="28" fill="#6A0DAD" />
+    <rect x="90" y="80" width="9" height="28" fill="#E6A817" />
+    <rect x="99" y="80" width="9" height="28" fill="#C1440E" />
+  </g>
+</svg>

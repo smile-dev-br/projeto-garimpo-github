@@ -1,0 +1,28 @@
+#local
+credenciais
+laboratorio
+AGENT.md
+HISTORY.md
+
+# Dependências
+node_modules/
+
+# Gerado pelos builds e pelo Quasar
+/dist/*
+/source/build
+/source/.quasar
+/source/quasar.config.*.temporary.compiled*
+/source/src-capacitor/www
+
+# Baixado: modelos de IA
+/source/models
+
+# Cache e relatórios do summary:eval
+/source/.cache
+/source/reports
+
+# Segredos e logs
+.env*
+*.jks
+*.keystore
+*.log

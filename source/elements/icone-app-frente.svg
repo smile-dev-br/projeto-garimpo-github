@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Frente do ícone adaptável do Android: só a marca, no centro, dentro da zona segura
+       (círculo de 66 de 108). Fica por cima do icone-app-fundo.svg. -->
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD978" />
+      <stop offset=".5" stop-color="#E6A817" />
+      <stop offset="1" stop-color="#9C6A0A" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(54 51) scale(1.4) translate(-16 -16)">
+    <path d="M16 2 30 16 16 30 2 16Z" fill="#0E0C0B" fill-opacity=".55" stroke="url(#ouro)" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M16 9 23 16 16 23 9 16Z" fill="#6A0DAD" stroke="#A45EE5" stroke-width=".5" />
+    <circle cx="16" cy="16" r="2.2" fill="#FFBF00" />
+  </g>
+</svg>

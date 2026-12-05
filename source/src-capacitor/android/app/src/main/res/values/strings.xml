@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Garimpo Open Source</string>
+    <string name="title_activity_main">Garimpo Open Source</string>
+    <string name="package_name">com.garimpo.opensource</string>
+    <string name="custom_url_scheme">com.garimpo.opensource</string>
+</resources>

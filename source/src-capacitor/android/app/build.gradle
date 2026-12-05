@@ -1,0 +1,82 @@
+apply plugin: 'com.android.application'
+
+// The version comes from the root package.json, so the APK and the desktop installers
+// always carry the same number. versionCode must grow with every release: 1.2.3 → 10203.
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../../package.json')).version
+def appVersionCode = appVersion.tokenize('.').collect { it.toInteger() }
+        .inject(0) { code, part -> code * 100 + part }
+
+// The release APK is signed with the project's key, so a new APK installs over the old
+// one. The key never enters the repository: it is read from the GARIMPO_KEYSTORE,
+// GARIMPO_KEYSTORE_PASSWORD, GARIMPO_KEY_ALIAS and GARIMPO_KEY_PASSWORD variables.
+def releaseKeystore = System.getenv('GARIMPO_KEYSTORE')
+
+android {
+    namespace = "com.garimpo.opensource"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.garimpo.opensource"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName appVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // llama-cpp-capacitor only builds arm64-v8a.
+    defaultConfig {
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('GARIMPO_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('GARIMPO_KEY_ALIAS')
+                keyPassword System.getenv('GARIMPO_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (releaseKeystore) signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
