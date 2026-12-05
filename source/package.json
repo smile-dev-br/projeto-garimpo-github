@@ -26,8 +26,8 @@
     "pretest": "node scripts/check-node.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "prettier --write \"**/*.{js,vue,css,html,md,json}\" --ignore-path ../.gitignore && eslint --fix -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
-    "lint:check": "prettier --check \"**/*.{js,vue,css,html,md,json}\" --ignore-path ../.gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
+    "lint": "prettier --write \"**/*.{js,vue,css,html,md,json}\" --ignore-path ../.gitignore --ignore-path src-capacitor/android/.gitignore && eslint --fix -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
+    "lint:check": "prettier --check \"**/*.{js,vue,css,html,md,json}\" --ignore-path ../.gitignore --ignore-path src-capacitor/android/.gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "postinstall": "quasar prepare --silent"
   },
   "dependencies": {

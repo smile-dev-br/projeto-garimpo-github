@@ -1,5 +1,6 @@
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
-import { readdirSync, rmSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from '#q-app'
 
@@ -85,9 +86,33 @@ export default defineConfig((ctx) => ({
     // while CUDA adds ~570 MB for NVIDIA cards only.
     beforePackaging({ unpackagedDir }) {
       const binaries = join(unpackagedDir, 'node_modules/@node-llama-cpp')
-      // Its packages are named win-x64, mac-arm64-metal, linux-x64...
-      const os = { win32: 'win', darwin: 'mac' }[process.platform] ?? process.platform
+      // Its packages are named win-x64, mac-arm64-metal, linux-x64... The target system is
+      // the one asked with -T (npm run build:desktop -- win), or this computer's.
+      const platform =
+        { win: 'win32', mac: 'darwin' }[ctx.targetName] ?? ctx.targetName ?? process.platform
+      const os = { win32: 'win', darwin: 'mac' }[platform] ?? platform
       const keep = [`${os}-${process.arch}`, `${os}-${process.arch}-vulkan`]
+      // npm only installed the binaries of this computer: building for another system,
+      // fetch that system's ones (same version as node-llama-cpp).
+      if (platform !== process.platform) {
+        const { version } = JSON.parse(
+          readFileSync(join(unpackagedDir, 'node_modules/node-llama-cpp/package.json'), 'utf8'),
+        )
+        const packages = keep.map((name) => `@node-llama-cpp/${name}@${version}`)
+        const args = [
+          'install',
+          '--no-save',
+          '--ignore-scripts',
+          `--os=${platform}`,
+          `--cpu=${process.arch}`,
+        ]
+        const result = spawnSync('npm', [...args, ...packages], {
+          cwd: unpackagedDir,
+          stdio: 'inherit',
+          shell: process.platform === 'win32',
+        })
+        if (result.status !== 0) throw new Error(`npm não instalou ${packages.join(', ')}`)
+      }
       for (const name of readdirSync(binaries)) {
         if (!keep.includes(name)) rmSync(join(binaries, name), { recursive: true })
       }
